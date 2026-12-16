@@ -4,16 +4,16 @@ cask "tickrest" do
   selected_arch = ENV.fetch("HOMEBREW_TICKREST_ARCH", "universal")
   selected_arch = { "arm" => "arm64", "intel" => "x86_64" }.fetch(selected_arch, selected_arch)
   variants = {
-    "arm64" => ["https://github.com/fthux/tick-rest-macos/releases/download/v1.0.2/TickRest-1.0.2-arm64.zip", "756dfd8c6b11bedf6a944aa5d90199bb5f0180a0d4a056ca1f7f1ff4676a242b"],
-    "x86_64" => ["https://github.com/fthux/tick-rest-macos/releases/download/v1.0.2/TickRest-1.0.2-x86_64.zip", "3952780db757b11d567a56a02bd6894fad383e468b75fc6725e5e801adae3227"],
-    "universal" => ["https://github.com/fthux/tick-rest-macos/releases/download/v1.0.2/TickRest-1.0.2-universal.zip", "2788076fc6dd5891f9be351948097e680a88795da0fedcbae9f42c2fc4b5a3fe"],
+    "arm64" => ["https://github.com/fthux/tick-rest-macos/releases/download/v1.0.3/TickRest-1.0.3-arm64.zip", "12a036fdcc85fb83bef17cb080d0ecff3ccf062d2bed4b31afb3f391c3602172"],
+    "x86_64" => ["https://github.com/fthux/tick-rest-macos/releases/download/v1.0.3/TickRest-1.0.3-x86_64.zip", "e393517c560535dd15c7f4975b1061c42a31ff7ae15ef9d6a23314f3089f83e0"],
+    "universal" => ["https://github.com/fthux/tick-rest-macos/releases/download/v1.0.3/TickRest-1.0.3-universal.zip", "23e81a85b33df5db09e40351bff06e01c5e114979ed44bd4acc4960b613121fe"],
   }
   unless variants.key?(selected_arch)
     raise ArgumentError, "HOMEBREW_TICKREST_ARCH must select an available architecture: #{variants.keys.join(', ')} (aliases: arm, intel)"
   end
   download_url, checksum = variants.fetch(selected_arch)
 
-  version "1.0.2,3"
+  version "1.0.3,4"
   sha256 checksum
 
   url download_url
